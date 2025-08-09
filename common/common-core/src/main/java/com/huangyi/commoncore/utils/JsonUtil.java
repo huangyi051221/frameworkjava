@@ -11,6 +11,7 @@ import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.fasterxml.jackson.datatype.jsr310.deser.LocalDateTimeDeserializer;
 import com.fasterxml.jackson.datatype.jsr310.ser.LocalDateTimeSerializer;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.StringUtils;
 
 import java.text.SimpleDateFormat;
 import java.time.LocalDateTime;
@@ -99,7 +100,7 @@ public class JsonUtil {
      * @param <T> 对象类型
      */
     public static <T> T string2Obj(String str, Class<T> clazz) {
-        if(str == null || str.isEmpty()||clazz == null){
+        if(StringUtils.isEmpty(str) || str.isEmpty()||clazz == null){
             return null;
         }
         try {
@@ -114,7 +115,7 @@ public class JsonUtil {
      * 字符串转换为⾃定义对象,⽀持复杂的泛型嵌套
      */
     public static <T> T string2Obj(String str, TypeReference<T> valueTypeRef) {
-        if(str == null || str.isEmpty()|| valueTypeRef == null){
+        if(StringUtils.isEmpty(str) || str.isEmpty()|| valueTypeRef == null){
             return null;
         }
         try {
@@ -136,7 +137,7 @@ public class JsonUtil {
      * @param <T> 对象类型
      */
     public static <T> List<T> string2List(String str,Class<T> clazz){
-        if(str == null || str.isEmpty()||clazz == null){
+        if(StringUtils.isEmpty(str) || str.isEmpty()||clazz == null){
             return null;
         } /*这个 List.class 表明要保留的泛型值，防止 string2Obj 泛型丢失，下面的代码才是传入String类型参数的用武之地
             也就是下面的 str 才是要操作返回的对象与指定的类型 javaType 相当于把要保留的类型值全部保存下来了，但是怎么匹配的这你不用管
@@ -159,7 +160,7 @@ public class JsonUtil {
      * @param <T> value 的类型
      */
     public static <T> Map<String,T> string2Map(String str, Class<T> valueClass){
-         if(str == null || str.isEmpty()||valueClass == null){
+         if(StringUtils.isEmpty(str) || str.isEmpty()||valueClass == null){
              return null;
          }
         JavaType javaType = OBJECT_MAPPER.getTypeFactory().constructMapType(LinkedHashMap.class,String.class,valueClass);
