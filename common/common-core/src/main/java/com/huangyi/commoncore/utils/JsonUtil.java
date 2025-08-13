@@ -12,11 +12,10 @@ import com.fasterxml.jackson.datatype.jsr310.deser.LocalDateTimeDeserializer;
 import com.fasterxml.jackson.datatype.jsr310.ser.LocalDateTimeSerializer;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
-
+import com.huangyi.commondomain.constants.CommonConstants;
 import java.text.SimpleDateFormat;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -41,10 +40,10 @@ public class JsonUtil {
                         .configure(MapperFeature.USE_ANNOTATIONS, false)
                         .addModule(new JavaTimeModule())
                         .addModule(new SimpleModule()
-                            .addSerializer(LocalDateTime.class,new LocalDateTimeSerializer(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")))
-                            .addDeserializer(LocalDateTime.class, new LocalDateTimeDeserializer(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")))
+                            .addSerializer(LocalDateTime.class,new LocalDateTimeSerializer(DateTimeFormatter.ofPattern(CommonConstants.STANDARD_FORMAT)))
+                            .addDeserializer(LocalDateTime.class, new LocalDateTimeDeserializer(DateTimeFormatter.ofPattern(CommonConstants.STANDARD_FORMAT)))
                         )
-                        .defaultDateFormat(new SimpleDateFormat(""))//TODO
+                        .defaultDateFormat(new SimpleDateFormat(CommonConstants.STANDARD_FORMAT))//TODO
                         .serializationInclusion(JsonInclude.Include.NON_NULL)
                         .build();
     }
@@ -170,6 +169,19 @@ public class JsonUtil {
             log.error("Parse String to Object error : {}" + e.getMessage());
             return null;
         }
+    }
+
+    /**
+     * 对象转 map
+     * @param obj 待转对象
+     * @return    转换之后的 map
+     */
+
+    public static Map<String,Object> obj2Map(Object obj ){
+        if(obj == null){
+            return null;
+        }
+        return OBJECT_MAPPER.convertValue(obj,Map.class);
     }
 
 

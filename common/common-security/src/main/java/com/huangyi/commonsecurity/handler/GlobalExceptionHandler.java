@@ -1,15 +1,26 @@
 package com.huangyi.commonsecurity.handler;
 
+
+import com.huangyi.commondomain.constants.CommonConstants;
 import com.huangyi.commondomain.domain.R;
 import com.huangyi.commondomain.domain.ResultCode;
+import com.huangyi.commondomain.exception.ServiceException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.validation.ConstraintViolationException;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.collections4.CollectionUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.validation.ObjectError;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
+
+import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * 全局异常处理器
@@ -17,6 +28,8 @@ import org.springframework.web.servlet.resource.NoResourceFoundException;
 @RestControllerAdvice
 @Slf4j
 public class GlobalExceptionHandler {
+
+
 
     /**
      * 设置http响应码
@@ -78,6 +91,78 @@ public class GlobalExceptionHandler {
         setResponseCode(response, ResultCode.URL_NOT_FOUND.getCode());
         return R.fail(ResultCode.URL_NOT_FOUND.getCode(),
                 ResultCode.URL_NOT_FOUND.getMsg());
+    }
+
+    /**
+     * 业务异常
+     *
+     * @param e 异常信息
+     * @param request  请求
+     * @param response 响应
+     * @return 业务异常结果
+     */
+    @ExceptionHandler(ServiceException.class)
+    public R<?> handleServiceException(ServiceException e,
+                                       HttpServletRequest request,
+                                       HttpServletResponse response) {
+        String requestURI = request.getRequestURI();
+        log.error("请求地址'{}',发生业务异常", requestURI, e);
+        setResponseCode(response, e.getCode());
+        return R.fail(e.getCode(), e.getMessage());
+    }
+
+
+    /**
+     * 参数校验异常
+     * @param e 异常信息
+     * @param request  请求
+     * @param response 响应
+     * @return 异常报文
+     */
+    @ExceptionHandler({MethodArgumentNotValidException.class})
+    public R<?> handleMethodArgumentNotValidException(MethodArgumentNotValidException e,
+                                                      HttpServletRequest request,
+                                                      HttpServletResponse response) {
+        String requestURI = request.getRequestURI();
+        log.error("请求地址'{}', 发生参数校验异常", requestURI, e);
+        setResponseCode(response, ResultCode.INVALID_PARA.getCode());
+        String message = joinMessage(e);
+        return R.fail(ResultCode.INVALID_PARA.getCode(), message);
+    }
+
+    /**
+     * 异常消息拼接
+     *
+     * @param e 异常信息
+     * @return 拼接好的异常信息
+     */
+    private String joinMessage(MethodArgumentNotValidException e) {
+        // todo 魔法值需要统一管理 并加上有效注释
+        List<ObjectError> allErrors = e.getAllErrors();
+        if (CollectionUtils.isEmpty(allErrors)) {
+            return CommonConstants.EMPTY_STR;
+        }
+        return allErrors.stream()
+                .map(ObjectError::getDefaultMessage)
+                .collect(Collectors.joining(CommonConstants.DEFAULT_DELIMITER));//joining(): 转为字符串
+    }
+
+    /**
+     * 参数校验异常
+     * @param e 异常信息
+     * @param request  请求
+     * @param response 响应
+     * @return 异常报文
+     */
+    @ExceptionHandler({ConstraintViolationException.class})
+    public R<Void> handleConstraintViolationException(ConstraintViolationException e,
+                                                      HttpServletRequest request,
+                                                      HttpServletResponse response) {
+        String requestURI = request.getRequestURI();
+        log.error("请求地址'{}', 发生参数校验异常", requestURI, e);
+        setResponseCode(response, ResultCode.INVALID_PARA.getCode());
+        String message = e.getMessage();
+        return R.fail(ResultCode.INVALID_PARA.getCode(), message);
     }
 
     /**
