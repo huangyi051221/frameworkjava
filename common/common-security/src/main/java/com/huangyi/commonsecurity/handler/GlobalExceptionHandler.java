@@ -137,7 +137,7 @@ public class GlobalExceptionHandler {
      * @return 拼接好的异常信息
      */
     private String joinMessage(MethodArgumentNotValidException e) {
-        // todo 魔法值需要统一管理 并加上有效注释
+
         List<ObjectError> allErrors = e.getAllErrors();
         if (CollectionUtils.isEmpty(allErrors)) {
             return CommonConstants.EMPTY_STR;

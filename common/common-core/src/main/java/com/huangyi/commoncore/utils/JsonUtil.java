@@ -33,21 +33,24 @@ public class JsonUtil {
 
     static {
         OBJECT_MAPPER = JsonMapper.builder().configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
-                        .configure(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS, false)
-                        .configure(SerializationFeature.FAIL_ON_EMPTY_BEANS, false)
-                        .configure(DeserializationFeature.FAIL_ON_INVALID_SUBTYPE, false)
-                        .configure(SerializationFeature.WRITE_DATE_KEYS_AS_TIMESTAMPS, false)
-                        .configure(MapperFeature.USE_ANNOTATIONS, false)
-                        .addModule(new JavaTimeModule())
-                        .addModule(new SimpleModule()
-                            .addSerializer(LocalDateTime.class,new LocalDateTimeSerializer(DateTimeFormatter.ofPattern(CommonConstants.STANDARD_FORMAT)))
-                            .addDeserializer(LocalDateTime.class, new LocalDateTimeDeserializer(DateTimeFormatter.ofPattern(CommonConstants.STANDARD_FORMAT)))
-                        )
-                        .defaultDateFormat(new SimpleDateFormat(CommonConstants.STANDARD_FORMAT))//TODO
-                        .serializationInclusion(JsonInclude.Include.NON_NULL)
-                        .build();
+                .configure(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS, false)
+                .configure(SerializationFeature.FAIL_ON_EMPTY_BEANS, false)
+                .configure(DeserializationFeature.FAIL_ON_INVALID_SUBTYPE, false)
+                //不适用默认的dateTime进行序列化,使用JSR310的LocalDateTimeSerializer
+                .configure(SerializationFeature.WRITE_DATE_KEYS_AS_TIMESTAMPS, false)
+                .configure(MapperFeature.USE_ANNOTATIONS, false)
+                //重点,这是序列化LocalDateTIme和LocalDate的必要配置,由Jackson-data-JSR310实现
+                .addModule(new JavaTimeModule())
+                .addModule(new SimpleModule()
+                        .addSerializer(LocalDateTime.class, new LocalDateTimeSerializer(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")))
+                        .addDeserializer(LocalDateTime.class, new LocalDateTimeDeserializer(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")))
+                )
+                //所有的日期格式都统一为以下的样式，即yyyy-MM-dd HH:mm:ss
+                .defaultDateFormat(new SimpleDateFormat(CommonConstants.STANDARD_FORMAT))
+                // 只针对非空的值进行序列化
+                .serializationInclusion(JsonInclude.Include.NON_NULL)
+                .build();
     }
-
 
 
 
