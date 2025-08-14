@@ -122,7 +122,7 @@ public class OSSFileServiceImpl implements IFileService {
 
             // 签名版本
             Map<String, String> signatureVersionCondition = new HashMap<>();
-            signatureVersionCondition.put("x-oss-signature-version", "OSS4-HMAC-SHA256");
+            signatureVersionCondition.put("x-oss-signature-version", "OSS4-HMACSHA256");
             conditions.add(signatureVersionCondition);
 
             // dateStr = formatter.format() 身份凭证/Credential 条件,签名的有效性只在当天有效
