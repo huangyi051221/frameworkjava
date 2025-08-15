@@ -1,1 +1,2 @@
 com.huangyi.commoncore.config.ThreadPoolConfig
+com.huangyi.commoncore.config.RestTemplateConfig

@@ -3,8 +3,12 @@ package com.huangyi.commoncache.utils;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.huangyi.commonredis.service.RedisService;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
+
 import java.util.concurrent.TimeUnit;
 
+@Slf4j
 public class CacheUtil {
 
     /**

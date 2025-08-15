@@ -10,6 +10,12 @@
     </parent>
 
     <artifactId>admin</artifactId>
+    <packaging>pom</packaging>
+    <modules>
+        <module>admin-api</module>
+        <module>admin-service</module>
+        <module>admin-service</module>
+    </modules>
 
     <properties>
         <maven.compiler.source>17</maven.compiler.source>
