@@ -1,14 +1,19 @@
 package com.huangyi.adminservice.map.domain.entity;
 
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
+import com.huangyi.commoncore.domain.entity.BaseDO;
 import lombok.Data;
 
 /**
  * sys_region表对应的实体类
  */
-@TableName
+@TableName("sys_region")
 @Data
 public class SysRegion {
+    @TableId(type = IdType.AUTO)
+    private Long id;
     /**
      * 区域名称
      */

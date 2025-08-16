@@ -6,7 +6,8 @@
 
     <!--查询全部区划信息-->
     <select id="selectAllRegion" resultType="com.huangyi.adminservice.map.domain.entity.SysRegion">
-        select id,code,
+        select id,
+               code,
                parent_code,
                parent_id,
                name,
@@ -25,6 +26,7 @@
                 #{id}
         </foreach>
     </select>
+
 
 
 </mapper>

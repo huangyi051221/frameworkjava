@@ -1,6 +1,8 @@
 package com.huangyi.adminapi.map.feign;
 
+import com.huangyi.adminapi.map.domain.dto.LocationReqDTO;
 import com.huangyi.adminapi.map.domain.dto.PlaceSearchReqDTO;
+import com.huangyi.adminapi.map.domain.vo.RegionCityVo;
 import com.huangyi.adminapi.map.domain.vo.RegionVO;
 import com.huangyi.adminapi.map.domain.vo.SearchPoiVo;
 import com.huangyi.commondomain.domain.R;
@@ -52,11 +54,11 @@ public interface MapFeignClient {
     @PostMapping("/map/search")
     R<BasePageVO<SearchPoiVo>> searchSuggestOnMap(@RequestBody PlaceSearchReqDTO placeSearchReqDTO);
 
-//    /**
-//     * 根据经纬度来定位城市
-//     * @param locationReqDTO 经纬度信息
-//     * @return 城市信息
-//     */
-//    @PostMapping("/map/locate_city_by_location")
-//    R<RegionCityVo> locateCityByLocation(@RequestBody LocationReqDTO locationReqDTO);
+    /**
+     * 根据经纬度来定位城市
+     * @param locationReqDTO 经纬度信息
+     * @return 城市信息
+     */
+    @PostMapping("/map/locate_city_by_location")
+    R<RegionCityVo> locateCityByLocation(@RequestBody LocationReqDTO locationReqDTO);
 }

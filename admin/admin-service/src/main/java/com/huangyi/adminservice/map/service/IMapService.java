@@ -1,10 +1,13 @@
 package com.huangyi.adminservice.map.service;
 
+import com.huangyi.adminapi.map.domain.dto.LocationReqDTO;
 import com.huangyi.adminapi.map.domain.dto.PlaceSearchReqDTO;
 import com.huangyi.adminapi.map.domain.vo.SearchPoiVo;
+import com.huangyi.adminservice.map.domain.dto.RegionCityDTO;
 import com.huangyi.adminservice.map.domain.dto.SearchPoiDTO;
 import com.huangyi.adminservice.map.domain.dto.SysRegionDTO;
 import com.huangyi.commoncore.domain.dto.BasePageDTO;
+import com.huangyi.commondomain.domain.R;
 import com.huangyi.commondomain.domain.vo.BasePageVO;
 
 import java.util.List;
@@ -48,4 +51,12 @@ public interface IMapService {
      * @return 搜索结果
      */
     BasePageDTO<SearchPoiDTO> searchSuggestOnMap(PlaceSearchReqDTO placeSearchReqDTO);
+
+
+    /**
+     * 根据经纬度来定位城市
+     * @param locationReqDTO 经纬度信息
+     * @return 城市信息
+     */
+    RegionCityDTO getCityByLocation(LocationReqDTO locationReqDTO);
 }

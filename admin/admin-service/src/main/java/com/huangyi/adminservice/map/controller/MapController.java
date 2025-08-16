@@ -1,19 +1,22 @@
 package com.huangyi.adminservice.map.controller;
 
 
+import com.huangyi.adminapi.map.domain.dto.LocationReqDTO;
 import com.huangyi.adminapi.map.domain.dto.PlaceSearchReqDTO;
+import com.huangyi.adminapi.map.domain.vo.RegionCityVo;
 import com.huangyi.adminapi.map.domain.vo.RegionVO;
 import com.huangyi.adminapi.map.domain.vo.SearchPoiVo;
 import com.huangyi.adminapi.map.feign.MapFeignClient;
+import com.huangyi.adminservice.map.domain.dto.RegionCityDTO;
 import com.huangyi.adminservice.map.domain.dto.SearchPoiDTO;
 import com.huangyi.adminservice.map.domain.dto.SysRegionDTO;
 import com.huangyi.adminservice.map.service.IMapService;
 import com.huangyi.commoncore.domain.dto.BasePageDTO;
 import com.huangyi.commoncore.utils.BeanCopyUtil;
 import com.huangyi.commondomain.domain.R;
-import com.huangyi.commondomain.domain.dto.BasePageReqDTO;
 import com.huangyi.commondomain.domain.vo.BasePageVO;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
@@ -107,6 +110,19 @@ public class MapController implements MapFeignClient {
         BasePageDTO<SearchPoiDTO> searchPoiDTOBasePageDTO = mapService.searchSuggestOnMap(placeSearchReqDTO);
         BasePageVO<SearchPoiVo> result = new BasePageVO<>();
         BeanCopyUtil.copyProperties(searchPoiDTOBasePageDTO,result);
+        return R.ok(result);
+    }
+
+    /**
+     * 根据经纬度来定位城市
+     * @param locationReqDTO 经纬度信息
+     * @return 城市信息
+     */
+    @Override
+    public R<RegionCityVo> locateCityByLocation(LocationReqDTO locationReqDTO) {
+        RegionCityDTO regionCityDTO = mapService.getCityByLocation(locationReqDTO);
+        RegionCityVo result = new RegionCityVo();
+        BeanUtils.copyProperties(regionCityDTO,result);
         return R.ok(result);
     }
 

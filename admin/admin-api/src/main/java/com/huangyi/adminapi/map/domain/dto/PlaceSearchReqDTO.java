@@ -6,7 +6,7 @@ import lombok.Data;
 import jakarta.validation.constraints.NotNull;
 
 /**
- * 查询请求DTO
+ * 根据地点查询接口的请求DTO
  */
 @Data
 public class PlaceSearchReqDTO extends BasePageReqDTO {

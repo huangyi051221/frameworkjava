@@ -4,7 +4,7 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.huangyi.commonredis.service.RedisService;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.stereotype.Service;
+
 
 import java.util.concurrent.TimeUnit;
 
@@ -52,7 +52,9 @@ public class CacheUtil {
     //存储到二级缓存和一级缓存的方法
     public static <T> void setL2Cache(RedisService redisService, String key, T value,
                                       Cache<String, Object> caffeineCache, Long timeout, TimeUnit timeUnit) {
+
         redisService.setCacheObject(key, value, timeout, timeUnit);
+
         caffeineCache.put(key, value);
     }
 

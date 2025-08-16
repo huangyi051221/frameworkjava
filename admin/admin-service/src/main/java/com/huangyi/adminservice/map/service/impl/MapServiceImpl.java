@@ -1,7 +1,9 @@
 package com.huangyi.adminservice.map.service.impl;
+
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.huangyi.adminapi.map.constants.MapConstants;
+import com.huangyi.adminapi.map.domain.dto.LocationReqDTO;
 import com.huangyi.adminapi.map.domain.dto.PlaceSearchReqDTO;
 import com.huangyi.adminservice.map.domain.dto.*;
 import com.huangyi.adminservice.map.domain.entity.SysRegion;
@@ -16,8 +18,10 @@ import com.huangyi.commonredis.service.RedisService;
 import com.huangyi.commonredis.service.RedissonLockService;
 import jakarta.annotation.PostConstruct;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 import org.redisson.api.RLock;
 
@@ -30,6 +34,7 @@ import java.util.concurrent.TimeUnit;
 @Slf4j
 @Service
 public class MapServiceImpl implements IMapService {
+
     /**
      * sys_region表的mapper
      */
@@ -280,6 +285,12 @@ public class MapServiceImpl implements IMapService {
         return result;
     }
 
+
+    /**
+     * 根据地点搜索
+     * @param placeSearchReqDTO 搜索条件
+     * @return 搜索结果
+     */
     @Override
     public BasePageDTO<SearchPoiDTO> searchSuggestOnMap(PlaceSearchReqDTO placeSearchReqDTO) {
         // 1 构造查询 腾讯位置服务API 的入参
@@ -307,4 +318,36 @@ public class MapServiceImpl implements IMapService {
         return result;
     }
 
+    /**
+     * 根据经纬度来定位城市
+     * @param locationReqDTO 经纬度信息
+     * @return 城市信息
+     */
+    @Override
+    public RegionCityDTO getCityByLocation(LocationReqDTO locationReqDTO) {
+        // 1 构造请求参数
+        LocationDTO locationDTO = new LocationDTO();
+        RegionCityDTO result = new RegionCityDTO();
+        BeanCopyUtil.copyProperties(locationReqDTO, locationDTO);
+        // 2 调用腾讯服务接口，并返回结果
+        GeoResultDTO geoResultDTO = mapProvider.getQQMapDistrictByLonLat(locationDTO);
+        if(geoResultDTO != null && geoResultDTO.getResult()!=null && geoResultDTO.getResult().getAd_info() != null){
+            String cityName = geoResultDTO.getResult().getAd_info().getCity();
+            List<SysRegionDTO> cache = CacheUtil.getL2Cache(redisService,MapConstants.CACHE_MAP_CITY_KEY
+                    ,new TypeReference<List<SysRegionDTO>>() {},caffeineCache);
+
+            for (SysRegionDTO sysRegionDTO : cache) {
+                if(sysRegionDTO.getFullName().equals(cityName)){
+                    BeanCopyUtil.copyProperties(sysRegionDTO, result);
+                    return result;
+                }
+            }
+        }
+
+        return result;
+    }
+
 }
+
+
+
