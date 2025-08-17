@@ -2,10 +2,12 @@ package com.huangyi.mstemplateservice;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.autoconfigure.amqp.RabbitAutoConfiguration;
+import org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration;
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.core.env.Environment;
 
-@SpringBootApplication
+@SpringBootApplication(exclude ={DataSourceAutoConfiguration.class})
 public class MstemplateServiceApplication {
     public static void main(String[] args) {
         SpringApplication.run(MstemplateServiceApplication.class, args);
