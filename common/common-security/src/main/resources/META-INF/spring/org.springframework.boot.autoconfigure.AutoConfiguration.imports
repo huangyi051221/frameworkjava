@@ -1,1 +1,2 @@
 com.huangyi.commonsecurity.handler.GlobalExceptionHandler
+com.huangyi.commonsecurity.service.TokenService

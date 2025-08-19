@@ -2,6 +2,8 @@ package com.huangyi.adminservice.map.service.impl;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.github.benmanes.caffeine.cache.Cache;
+import com.huangyi.adminapi.config.domain.dto.ArgumentDTO;
+import com.huangyi.adminapi.config.feign.ArgumentFeignClient;
 import com.huangyi.adminapi.map.constants.MapConstants;
 import com.huangyi.adminapi.map.domain.dto.LocationReqDTO;
 import com.huangyi.adminapi.map.domain.dto.PlaceSearchReqDTO;
@@ -18,15 +20,14 @@ import com.huangyi.commonredis.service.RedisService;
 import com.huangyi.commonredis.service.RedissonLockService;
 import jakarta.annotation.PostConstruct;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 import org.redisson.api.RLock;
 
 import java.util.*;
 import java.util.concurrent.TimeUnit;
+import java.util.stream.Stream;
 
 /**
  * 地图服务层接口的实现类
@@ -56,6 +57,9 @@ public class MapServiceImpl implements IMapService {
      */
     @Autowired
     private RedissonLockService redissonLockService;
+
+    @Autowired
+    private ArgumentFeignClient argumentFeignClient;
 
     @Value("${map.hotCityIds}")
     private String hotCityIds;
@@ -271,10 +275,29 @@ public class MapServiceImpl implements IMapService {
         if(hotCityList != null && !hotCityList.isEmpty()) {
             return hotCityList;
         }
+
+        // argumentFeignClient 参数配置服务远程调用接口
+        ArgumentDTO sysHotCity = argumentFeignClient.getByConfigKey(MapConstants.CONFIG_KEY);
+        if (sysHotCity == null || sysHotCity.getValue() == null) {
+            return Collections.emptyList(); // 没有配置就返回空
+        }
+        String hotCity = sysHotCity.getValue();
+
         //把逗号分隔的字符串转成 Long 类型的列表。
-        List<Long> ids = Arrays.stream(hotCityIds.split(","))
-                .map(Long::valueOf)
+        List<Long> ids = Arrays.stream(hotCity.split(",")) // 按逗号分割成 ["35","108","234","236","289","342",""]
+                .map(String::trim)                         // 去掉每个元素两边空格
+                .filter(s -> !s.isEmpty())                 // 只保留非空的字符串
+                .flatMap(s -> {                            // 把 String 转成 Long
+                    try {
+                        return Stream.of(Long.valueOf(s)); // 转换成功就生成一个 Long 流
+                    } catch (NumberFormatException e) {    // 转换失败（比如 "abc"）就捕获异常
+                        log.warn("Invalid city id in sys_hot_city config: {}", s);
+                        return Stream.empty();             // 返回空流，等于丢掉这个错误值
+                    }
+                })
                 .toList();
+
+
         List<SysRegionDTO> result = new ArrayList<>();
         for(SysRegion sysRegion : regionMapper.selectBatchIds(ids)){
             SysRegionDTO dto = new SysRegionDTO();

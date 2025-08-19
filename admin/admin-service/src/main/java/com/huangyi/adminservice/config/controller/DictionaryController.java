@@ -4,6 +4,7 @@ package com.huangyi.adminservice.config.controller;
 import com.huangyi.adminapi.config.domain.dto.*;
 import com.huangyi.adminapi.config.domain.vo.DictionaryDataVo;
 import com.huangyi.adminapi.config.domain.vo.DictionaryTypeVO;
+import com.huangyi.adminapi.config.feign.DictionaryFeignClient;
 import com.huangyi.adminservice.config.service.ISysDictionaryService;
 import com.huangyi.commondomain.domain.R;
 import com.huangyi.commondomain.domain.vo.BasePageVO;
@@ -15,12 +16,15 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
+import java.util.Map;
+
 /**
  * 字典服务相关接口
  */
 @RestController
 @Slf4j
-public class DictionaryController {
+public class DictionaryController implements DictionaryFeignClient {
     @Resource
     private ISysDictionaryService sysDictionaryService;
 
@@ -88,4 +92,43 @@ public class DictionaryController {
         return R.ok(sysDictionaryService.editData(dictionaryDataEditReqDTO));
     }
 
+    /**
+     * 获取某个字典类型下的所有字典数据
+     * @param typeKey 字典类型键
+     * @return 字典数据全量列表
+     */
+    @Override
+    public List<DictionaryDataDTO> selectDictDataByType(String typeKey) {
+        return sysDictionaryService.selectDictDataByType(typeKey);
+    }
+
+    /**
+     * 获取多个字典类型下的所有字典数据
+     * @param typeKeys 字典类型键列表
+     * @return 哈希  字典类型键->字典数据列表
+     */
+    @Override
+    public Map<String, List<DictionaryDataDTO>> selectDictDataByTypes(List<String> typeKeys) {
+       return  sysDictionaryService.selectDictDataByTypes(typeKeys);
+    }
+
+    /**
+     * 根据字典数据业务主键获取字典数据对象
+     * @param dataKey 字典数据业务主键
+     * @return DictionaryDataDTO
+     */
+    @Override
+    public DictionaryDataDTO getDicDataByKey(String dataKey) {
+        return sysDictionaryService.getDicDataByKey(dataKey);
+    }
+
+    /**
+     * 根据多个字典数据业务主键获取多个字典数据对象
+     * @param dataKeys 多个字典数据业务主键
+     * @return List<DictionaryDataDTO>
+     */
+    @Override
+    public List<DictionaryDataDTO> getDicDataByKeys(List<String> dataKeys) {
+        return sysDictionaryService.getDicDataByKeys(dataKeys);
+    }
 }

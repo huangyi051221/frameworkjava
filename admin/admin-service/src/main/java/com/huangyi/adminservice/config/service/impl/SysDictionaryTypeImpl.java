@@ -1,6 +1,7 @@
 package com.huangyi.adminservice.config.service.impl;
 
 
+import com.alibaba.nacos.shaded.com.google.common.collect.Maps;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.huangyi.adminapi.config.domain.dto.*;
@@ -20,6 +21,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 
 /**
@@ -235,4 +237,101 @@ public class SysDictionaryTypeImpl implements ISysDictionaryService {
         sysDictionaryDataMapper.updateById(sysDictionaryData);
         return sysDictionaryData.getId();
     }
+
+    /**
+     * 获取某个字典类型下的所有字典数据
+     * @param typeKey 字典类型键
+     * @return 字典数据全量列表
+     */
+    @Override
+    public List<DictionaryDataDTO> selectDictDataByType(String typeKey) {
+        // 查询数据
+        List<SysDictionaryData> list = sysDictionaryDataMapper.selectList(new LambdaQueryWrapper<SysDictionaryData>()
+                .eq(SysDictionaryData::getTypeKey, typeKey));
+        // SysDictionaryData 转 DictionaryDataDTO 实体类
+        List<DictionaryDataDTO> result = new ArrayList<>();
+        for (SysDictionaryData sysDictionaryData : list) {
+            DictionaryDataDTO dictionaryDataDTO = new DictionaryDataDTO();
+            BeanUtils.copyProperties(sysDictionaryData, dictionaryDataDTO);
+            result.add(dictionaryDataDTO);
+        }
+        return result;
+    }
+
+
+    /**
+     * 获取多个字典类型下的所有字典数据
+     * @param typeKeys 字典类型键列表
+     * @return 哈希  字典类型键->字典数据列表
+     */
+    @Override
+    public Map<String, List<DictionaryDataDTO>> selectDictDataByTypes(List<String> typeKeys) {
+        // 1 先把所有的字典数据查询出来
+        List<SysDictionaryData> list = sysDictionaryDataMapper.selectList(new LambdaQueryWrapper<SysDictionaryData>()
+                .in(SysDictionaryData::getTypeKey, typeKeys));
+        List<DictionaryDataDTO> result = new ArrayList<>();
+        // 2 SysDictionaryData 转 DictionaryDataDTO 实体类
+        for (SysDictionaryData sysDictionaryData : list) {
+            DictionaryDataDTO dictionaryDataDTO = new DictionaryDataDTO();
+            BeanUtils.copyProperties(sysDictionaryData, dictionaryDataDTO);
+            result.add(dictionaryDataDTO);
+        }
+        // 3 把查询出来的结果封装成哈希映射的形式
+        Map<String, List<DictionaryDataDTO>> map = Maps.newHashMap();
+        for (DictionaryDataDTO dictionaryDataDTO : result) {
+            List<DictionaryDataDTO> value;
+            // 3 先判断当前 字典类型业务主键 列表 是否在哈希中
+            if (map.get(dictionaryDataDTO.getTypeKey()) == null) {
+                value = new ArrayList<>();
+                // 添加元素 放入列表
+                value.add(dictionaryDataDTO);
+                map.put(dictionaryDataDTO.getTypeKey(), value);
+            } else {
+                // 4 当前 字典类型业务主键 列表 已经在哈希中
+                // 获取列表 添加元素
+                value = map.get(dictionaryDataDTO.getTypeKey());
+                value.add(dictionaryDataDTO);
+            }
+        }
+        return map;
+    }
+
+    /**
+     * 根据字典数据业务主键获取字典数据对象
+     * @param dataKey 字典数据业务主键
+     * @return DictionaryDataDTO
+     */
+    @Override
+    public DictionaryDataDTO getDicDataByKey(String dataKey) {
+        // 1 根据字典数据业务主键查询字典数据表实体类对象
+        SysDictionaryData sysDictionaryData = sysDictionaryDataMapper.selectOne(new LambdaQueryWrapper<SysDictionaryData>()
+                .eq(SysDictionaryData::getDataKey, dataKey));
+        // 2 做对象转换
+        DictionaryDataDTO dictionaryDataDTO = new DictionaryDataDTO();
+        BeanUtils.copyProperties(sysDictionaryData, dictionaryDataDTO);
+        return dictionaryDataDTO;
+    }
+
+    /**
+     * 根据多个字典数据业务主键获取多个字典数据对象
+     * @param dataKeys 多个字典数据业务主键
+     * @return List<DictionaryDataDTO>
+     */
+
+    @Override
+    public List<DictionaryDataDTO> getDicDataByKeys(List<String> dataKeys) {
+        // 1 根据字典数据业务主键列表查询字典数据表实体类对象列表
+        List<SysDictionaryData> list = sysDictionaryDataMapper.selectList(new LambdaQueryWrapper<SysDictionaryData>()
+                .in(SysDictionaryData::getDataKey, dataKeys));
+        // 2 做列表的对象转换
+        List<DictionaryDataDTO> result = new ArrayList<>();
+        for (SysDictionaryData sysDictionaryData : list) {
+            DictionaryDataDTO dictionaryDataDTO = new DictionaryDataDTO();
+            BeanUtils.copyProperties(sysDictionaryData, dictionaryDataDTO);
+            result.add(dictionaryDataDTO);
+        }
+        return result;
+    }
+
+
 }
