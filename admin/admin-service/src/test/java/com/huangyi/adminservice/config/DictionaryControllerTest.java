@@ -14,7 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @SpringBootTest(classes = AdminServiceApplication.class)
-@TestPropertySource(properties = {"NACOS_ADDR=http://192.168.56.107:8848;RUN_ENV=dev"})
+@TestPropertySource()
 public class DictionaryControllerTest {
 
     @Autowired

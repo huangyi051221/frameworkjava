@@ -42,7 +42,7 @@ public class StringUtil {
             return false;
         }
         for (String pattern : patternList) {
-            if(isMatch(pattern, str)){}
+            if(isMatch(pattern, str))
             return true;
         }
         return false;

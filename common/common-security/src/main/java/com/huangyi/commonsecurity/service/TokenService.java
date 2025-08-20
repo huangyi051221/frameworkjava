@@ -81,7 +81,7 @@ public class TokenService {
     }
 
     /**
-     * 根据令牌获取用户信息
+     * 根据令牌获取用户在 Redis 中的信息
      * @param token 令牌
      * @return 用户信息
      */

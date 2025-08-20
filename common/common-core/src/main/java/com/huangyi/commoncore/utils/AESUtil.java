@@ -1,5 +1,5 @@
 package com.huangyi.commoncore.utils;
-
+import cn.hutool.core.util.HexUtil;
 import cn.hutool.crypto.SecureUtil;
 import org.apache.commons.lang3.StringUtils;
 import java.nio.charset.StandardCharsets;
@@ -26,6 +26,7 @@ public class AESUtil {
         return null;
     }
 
+
     /**
      * aes解密
      * @param data 加密后的数据
@@ -37,4 +38,5 @@ public class AESUtil {
         }
         return null;
     }
+
 }
