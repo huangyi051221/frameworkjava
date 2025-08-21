@@ -4,6 +4,7 @@ package com.huangyi.portalservice.user.controller;
 import com.huangyi.adminapi.appuser.domain.dto.UserEditReqDTO;
 import com.huangyi.commondomain.domain.R;
 import com.huangyi.commondomain.domain.vo.TokenVO;
+import com.huangyi.portalservice.user.entity.dto.CodeLoginDTO;
 import com.huangyi.portalservice.user.entity.dto.WechatLoginDTO;
 import com.huangyi.portalservice.user.entity.vo.UserVo;
 import com.huangyi.portalservice.user.service.IUserService;
@@ -33,26 +34,26 @@ public class UserController {
         return R.ok(userServiceImpl.login(wechatLoginDTO).convertToVo());
     }
 
-//    /**
-//     * 发送短信验证码
-//     * @param phone 手机号
-//     * @return 验证码
-//     */
-//    @GetMapping("/send_code")
-//    public R<String> sendCode(String phone) {
-//        return R.ok(userService.sendCode(phone));
-//    }
-//
-//    /**
-//     * 验证码登录
-//     * @param codeLoginDTO 验证码登录信息
-//     * @return token信息VO
-//     */
-//    @PostMapping("/login/code")
-//    public R<TokenVO> login(@RequestBody @Validated CodeLoginDTO codeLoginDTO) {
-//        return R.ok(userService.login(codeLoginDTO).convertToVo());
-//    }
-//
+    /**
+     * 发送短信验证码
+     * @param phone 手机号
+     * @return 验证码
+     */
+    @GetMapping("/send_code")
+    public R<String> sendCode(@RequestParam String phone) {
+        return R.ok(userServiceImpl.sendCode(phone));
+    }
+
+    /**
+     * 验证码登录
+     * @param codeLoginDTO 验证码登录信息
+     * @return token信息VO
+     */
+    @PostMapping("/login/code")
+    public R<TokenVO> login(@RequestBody @Validated CodeLoginDTO codeLoginDTO) {
+        return R.ok(userServiceImpl.login(codeLoginDTO).convertToVo());
+    }
+
     /**
      * 修改用户信息
      * @param userEditReqDTO C端用户编辑DTO

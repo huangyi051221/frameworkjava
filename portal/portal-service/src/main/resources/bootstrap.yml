@@ -30,6 +30,8 @@ spring:
             refresh: true
           - data-id: share-map-${spring.profiles.active}.${spring.cloud.nacos.config.file-extension}
             refresh: true
+          - data-id: share-sms-${spring.profiles.active}.${spring.cloud.nacos.config.file-extension}
+            refresh: true
           - data-id: admin-${spring.profiles.active}.${spring.cloud.nacos.config.file-extension}
             refresh: true
 

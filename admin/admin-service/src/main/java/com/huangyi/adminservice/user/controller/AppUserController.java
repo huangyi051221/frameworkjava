@@ -10,6 +10,7 @@ import com.huangyi.adminservice.user.service.IAppUserService;
 import com.huangyi.commoncore.domain.dto.BasePageDTO;
 import com.huangyi.commondomain.domain.R;
 import com.huangyi.commondomain.domain.vo.BasePageVO;
+import com.huangyi.commondomain.exception.ServiceException;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -53,35 +54,35 @@ public class AppUserController implements AppUserFeignClient {
         }
         return R.ok(appUserDTO.convertToVO());
     }
-//
-//    /**
-//     * 根据手机号查询用户信息
-//     * @param phoneNumber 手机号
-//     * @return C端用户VO
-//     */
-//    @Override
-//    public R<AppUserVo> findByPhone(String phoneNumber) {
-//        AppUserDTO appUserDTO = appUserService.findByPhone(phoneNumber);
-//        if (appUserDTO == null) {
-//            return R.ok();
-//        }
-//        return R.ok(appUserDTO.convertToVO());
-//    }
-//
-//    /**
-//     * 根据手机号注册用户
-//     * @param phoneNumber 手机号
-//     * @return C端用户VO
-//     */
-//    @Override
-//    public R<AppUserVo> registerByPhone(String phoneNumber) {
-//        AppUserDTO appUserDTO = appUserService.registerByPhone(phoneNumber);
-//        if (appUserDTO == null) {
-//            throw new ServiceException("注册失败");
-//        }
-//        return R.ok(appUserDTO.convertToVO());
-//    }
-//
+
+    /**
+     * 根据手机号查询用户信息
+     * @param phoneNumber 手机号
+     * @return C端用户VO
+     */
+    @Override
+    public R<AppUserVo> findByPhone(String phoneNumber) {
+        AppUserDTO appUserDTO = appUserService.findByPhone(phoneNumber);
+        if (appUserDTO == null) {
+            return R.ok();
+        }
+        return R.ok(appUserDTO.convertToVO());
+    }
+
+    /**
+     * 根据手机号注册用户
+     * @param phoneNumber 手机号
+     * @return C端用户VO
+     */
+    @Override
+    public R<AppUserVo> registerByPhone(String phoneNumber) {
+        AppUserDTO appUserDTO = appUserService.registerByPhone(phoneNumber);
+        if (appUserDTO == null) {
+            throw new ServiceException("注册失败");
+        }
+        return R.ok(appUserDTO.convertToVO());
+    }
+
     /**
      * 编辑C端用户
      * @param userEditReqDTO C端用户DTO

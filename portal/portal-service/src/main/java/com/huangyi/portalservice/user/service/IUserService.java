@@ -13,13 +13,12 @@ public interface IUserService {
 
 
     TokenDTO login(LoginDTO loginDTO);
-//
-//    String sendCode(String phone);
-//
+
     void edit(UserEditReqDTO userEditReqDTO);
 
     UserDTO getLoginUser();
 
     void logout();
 
+    String sendCode(String phone);
 }

@@ -4,13 +4,13 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.huangyi.adminapi.appuser.domain.dto.AppUserDTO;
 import com.huangyi.adminapi.appuser.domain.dto.AppUserListReqDTO;
 import com.huangyi.adminapi.appuser.domain.dto.UserEditReqDTO;
-import com.huangyi.adminservice.config.domain.entity.SysArgument;
 import com.huangyi.adminservice.user.controller.RabbitConfig;
 import com.huangyi.adminservice.user.domain.entity.AppUser;
 import com.huangyi.adminservice.user.mapper.AppUserMapper;
 import com.huangyi.adminservice.user.service.IAppUserService;
 import com.huangyi.commoncore.domain.dto.BasePageDTO;
 import com.huangyi.commoncore.utils.AESUtil;
+import com.huangyi.commoncore.utils.VerifyUtil;
 import com.huangyi.commondomain.domain.ResultCode;
 import com.huangyi.commondomain.exception.ServiceException;
 
@@ -24,9 +24,9 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cloud.context.config.annotation.RefreshScope;
 import org.springframework.stereotype.Component;
 
-import javax.security.sasl.SaslException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 
 /**
@@ -40,10 +40,8 @@ public class AppUserServiceImpl implements IAppUserService {
     @Value("${appuser.info.defaultAvatar}")
     private String defaultAvatar;
 
-
     @Autowired
     private AppUserMapper appUserMapper;
-
 
     /**
      * rabbitMq工具类对象
@@ -206,6 +204,70 @@ public class AppUserServiceImpl implements IAppUserService {
             appUserDTOS.add(appUserDTO);
         }
         return appUserDTOS;
+    }
+
+
+    /**
+     * 根据手机号查询用户信息
+     * @param phoneNumber 手机号
+     * @return C端用户DTO
+     */
+    @Override
+    public AppUserDTO findByPhone(String phoneNumber) {
+        // 1 判断手机号是否为空
+        if (StringUtils.isEmpty(phoneNumber)) {
+            throw new ServiceException("手机号不能为空", ResultCode.INVALID_PARA.getCode());
+        }
+        // 2 判断手机号格式
+        if(!VerifyUtil.checkPhone(phoneNumber)){
+            throw new ServiceException("手机号格式错误" + ResultCode.INVALID_PARA.getCode());
+        }
+        // 3 手机号转密文, 进 mysql 查询对象
+        AppUser appUser = appUserMapper.selectByPhoneNumber(AESUtil.encryptHex(phoneNumber));
+        if(appUser == null){
+            return null;
+        }
+        AppUserDTO appUserDTO = new AppUserDTO();
+        BeanUtils.copyProperties(appUser,appUserDTO);
+        appUserDTO.setUserId(appUser.getId());
+        appUserDTO.setPhoneNumber(AESUtil.decryptHex(appUser.getPhoneNumber()));
+
+        return appUserDTO;
+    }
+
+
+
+    /**
+     * 根据手机号注册用户
+     * @param phoneNumber 手机号
+     * @return C端用户DTO
+     */
+    @Override
+    public AppUserDTO registerByPhone(String phoneNumber) {
+        // 1 判断手机号是否为空
+        if (StringUtils.isEmpty(phoneNumber)) {
+            throw new ServiceException("手机号不能为空", ResultCode.INVALID_PARA.getCode());
+        }
+        // 2 检查手机号格式是否正确
+        if(!VerifyUtil.checkPhone(phoneNumber)){
+            throw new ServiceException("手机格式错误" + ResultCode.INVALID_PARA.getCode());
+        }
+
+
+        // 3 插入对象
+        Random random = new Random();
+        AppUser appUser = new AppUser();
+        appUser.setPhoneNumber(AESUtil.encryptHex(phoneNumber));
+        appUser.setAvatar(defaultAvatar);
+        appUser.setNickName("用户" + (int)(Math.random()*9000)+1000);
+        appUserMapper.insert(appUser);
+
+        // 4 构建返回对象
+        AppUserDTO appUserDTO = new AppUserDTO();
+        BeanUtils.copyProperties(appUser,appUserDTO);
+        appUserDTO.setUserId(appUser.getId());
+
+        return appUserDTO;
     }
 
 
