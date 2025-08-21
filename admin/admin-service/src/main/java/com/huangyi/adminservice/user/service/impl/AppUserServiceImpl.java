@@ -155,7 +155,10 @@ public class AppUserServiceImpl implements IAppUserService {
             AppUserDTO appUserDTO = new AppUserDTO();
             BeanUtils.copyProperties(appUser,appUserDTO);
             appUserDTO.setUserId(appUser.getId());
-            appUserDTO.setPhoneNumber(AESUtil.decryptHex(appUser.getPhoneNumber()));
+            if(appUser.getPhoneNumber() != null){
+                appUserDTO.setPhoneNumber(AESUtil.decryptHex(appUser.getPhoneNumber()));
+            }
+            appUser.setPhoneNumber(null);
             appUserDTOS.add(appUserDTO);
         }
         result.setList(appUserDTOS);
