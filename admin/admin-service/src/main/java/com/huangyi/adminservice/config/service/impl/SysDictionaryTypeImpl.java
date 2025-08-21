@@ -13,6 +13,7 @@ import com.huangyi.adminservice.config.mapper.SysDictionaryDataMapper;
 import com.huangyi.adminservice.config.mapper.SysDictionaryTypeMapper;
 import com.huangyi.adminservice.config.service.ISysDictionaryService;
 import com.huangyi.commoncore.utils.BeanCopyUtil;
+import com.huangyi.commondomain.domain.ResultCode;
 import com.huangyi.commondomain.domain.vo.BasePageVO;
 import com.huangyi.commondomain.exception.ServiceException;
 import org.apache.commons.lang3.StringUtils;
@@ -49,7 +50,7 @@ public class SysDictionaryTypeImpl implements ISysDictionaryService {
         SysDictionaryType sysDictionaryType = sysDictionaryTypeMapper.selectOne(queryWrapper);
         // 判断是 typeKey or value 是否存在
         if (sysDictionaryType != null) {
-            throw new ServiceException("字典类型键或值已经存在");
+            throw new ServiceException("字典类型键或值已经存在", ResultCode.INVALID_REGION.getCode());
 
         }
         // 构造 SysDictionaryType 实例
@@ -113,14 +114,14 @@ public class SysDictionaryTypeImpl implements ISysDictionaryService {
         SysDictionaryType sysDictionaryType = sysDictionaryTypeMapper.selectOne(new LambdaQueryWrapper<SysDictionaryType>().eq(SysDictionaryType::getTypeKey
                 , dictionaryTypeWriteReqDTO.getTypeKey()));
         if (sysDictionaryType == null) {
-            throw new ServiceException("字典类型不存在");
+            throw new ServiceException("字典类型不存在",ResultCode.INVALID_REGION.getCode());
         }
         // 字典类型存在, value 重复
         if (sysDictionaryTypeMapper.selectOne(new LambdaQueryWrapper<SysDictionaryType>()
                 .ne(SysDictionaryType::getTypeKey, dictionaryTypeWriteReqDTO.getTypeKey())
                 .eq(SysDictionaryType::getValue, dictionaryTypeWriteReqDTO.getValue())
         ) != null) {
-            throw new ServiceException("字典类型名称已存在");
+            throw new ServiceException("字典类型名称已存在",ResultCode.INVALID_REGION.getCode());
         }
         // 字典类型存在, value 不重复
         sysDictionaryType.setValue(dictionaryTypeWriteReqDTO.getValue());
@@ -140,7 +141,7 @@ public class SysDictionaryTypeImpl implements ISysDictionaryService {
         // 查询字典类型存在与否
         if (sysDictionaryTypeMapper.selectOne(new LambdaQueryWrapper<SysDictionaryType>().eq(SysDictionaryType::getTypeKey
                 , dictionaryDataAddReqDTO.getTypeKey())) == null) {
-            throw new ServiceException("字典类型不存在");
+            throw new ServiceException("字典类型不存在",ResultCode.INVALID_REGION.getCode());
         }
         // 根据传入参数查询 字典数据 dataKey or value 是否存在
         SysDictionaryData sysDictionaryData = sysDictionaryDataMapper.selectOne(new LambdaQueryWrapper<SysDictionaryData>()
@@ -150,7 +151,7 @@ public class SysDictionaryTypeImpl implements ISysDictionaryService {
         );
         // 字典数据 dataKey or value 存在报错
         if (sysDictionaryData != null) {
-            throw new ServiceException("字典数据键或值已存在");
+            throw new ServiceException("字典数据键或值已存在",ResultCode.INVALID_REGION.getCode());
         }
         // 构造 sysDictionaryData 实例
         sysDictionaryData = new SysDictionaryData();
@@ -220,11 +221,11 @@ public class SysDictionaryTypeImpl implements ISysDictionaryService {
                 , dictionaryDataEditReqDTO.getDataKey()));
         // 判断字典数据是否传参
         if (sysDictionaryData == null) {
-            throw new ServiceException("字典数据不存在");
+            throw new ServiceException("字典数据不存在",ResultCode.INVALID_REGION.getCode());
         }
         // 判断字典数据名称是否唯一
         if (sysDictionaryDataMapper.selectOne(new LambdaQueryWrapper<SysDictionaryData>().ne(SysDictionaryData::getDataKey, dictionaryDataEditReqDTO.getDataKey()).eq(SysDictionaryData::getValue, dictionaryDataEditReqDTO.getValue())) != null) {
-            throw new ServiceException("字典数据名称已存在");
+            throw new ServiceException("字典数据名称已存在",ResultCode.INVALID_REGION.getCode());
         }
         // value 为必传参数, sort or remark 非必传参数, 通过判断确定
         sysDictionaryData.setValue(dictionaryDataEditReqDTO.getValue());

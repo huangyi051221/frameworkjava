@@ -56,23 +56,23 @@ public class ISysUserServiceImpl implements ISysUserService {
         LoginUserDTO loginUserDTO = new LoginUserDTO();
         // 1 检验手机号是否合规
         if(!VerifyUtil.checkPhone(passwordLoginDTO.getPhone())){
-            throw new ServiceException("手机号不合理" + + ResultCode.INVALID_PARA.getCode());
+            throw new ServiceException("手机号不合理" ,ResultCode.INVALID_REGION.getCode());
         }
         // 2 查询手机号是否存储 AESUtil.decryptHex(dto.getPassword())
         SysUser sysUser = sysUserMapper.selectByPhoneNumber(AESUtil.encryptHex(passwordLoginDTO.getPhone()));
         if(sysUser == null){
-            throw new ServiceException("账号不存在" + ResultCode.INVALID_PARA.getCode());
+            throw new ServiceException("账号不存在" ,ResultCode.INVALID_REGION.getCode());
         }
         // 3 解密并判断密码是否为空
         String password = AESUtil.decryptHex(passwordLoginDTO.getPassword());
         if(StringUtils.isEmpty(password)){
-            throw new ServiceException("密码为空" + ResultCode.INVALID_PARA.getCode());
+            throw new ServiceException("密码为空" ,ResultCode.INVALID_REGION.getCode());
         }
 
         // 4 拿加密后的密码与数据库数据做判断
         String passwordEncrypt = DigestUtil.sha256Hex(password);
         if(!passwordEncrypt.equals(sysUser.getPassword())){
-            throw new ServiceException("密码错误" + ResultCode.INVALID_PARA.getCode());
+            throw new ServiceException("密码错误" ,ResultCode.INVALID_REGION.getCode());
         }
 
         // 5 校验状态
@@ -94,20 +94,20 @@ public class ISysUserServiceImpl implements ISysUserService {
         if(sysUserDTO.getUserId() == null){
             // 1 先判断手机号格式是否正确
             if(!VerifyUtil.checkPhone(sysUserDTO.getPhoneNumber())){
-                throw new ServiceException("手机格式错误" + ResultCode.INVALID_PARA.getCode());
+                throw new ServiceException("手机格式错误" ,ResultCode.INVALID_REGION.getCode());
             }
             // 2 手机号不能存在
             SysUser sysUser1 = sysUserMapper.selectByPhoneNumber(sysUserDTO.getPhoneNumber());
             if(sysUser1 != null){
-                throw new ServiceException("手机号已经存在" + ResultCode.INVALID_PARA.getCode());
+                throw new ServiceException("手机号已经存在" ,ResultCode.INVALID_REGION.getCode());
             }
             // 3 检验密码是否合法, 先判空 再检验
             if(StringUtils.isEmpty(sysUserDTO.getPassword()) || !sysUserDTO.checkPassword()){
-                throw new ServiceException("密码格式不合法" + ResultCode.INVALID_PARA.getCode());
+                throw new ServiceException("密码格式不合法" ,ResultCode.INVALID_REGION.getCode());
             }
             // 4 用户态不存在
             if(StringUtils.isEmpty(sysUserDTO.getIdentity()) || sysDictionaryService.getDicDataByKey(sysUserDTO.getIdentity()) == null){
-                throw new ServiceException("用户身份不合法" + ResultCode.INVALID_PARA.getCode());
+                throw new ServiceException("用户身份不合法" ,ResultCode.INVALID_REGION.getCode());
             }
             // 5 新增用户逻辑, 设置 PhoneNumber, Password, Identity
             sysUser.setPassword(DigestUtil.sha256Hex(sysUserDTO.getPassword()));

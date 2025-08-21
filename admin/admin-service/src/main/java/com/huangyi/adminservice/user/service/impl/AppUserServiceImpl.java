@@ -58,7 +58,7 @@ public class AppUserServiceImpl implements IAppUserService {
     public AppUserDTO registerByOpenId(String openId) {
         AppUserDTO appUserDTO = new AppUserDTO();
         if(StringUtils.isEmpty(openId)){
-            throw new ServiceException("微信ID不能为空" + ResultCode.INVALID_PARA.getCode());
+            throw new ServiceException("微信ID不能为空" ,ResultCode.INVALID_REGION.getCode());
         }
         AppUser appUser = new AppUser();
         appUser.setOpenId(openId);
@@ -83,7 +83,7 @@ public class AppUserServiceImpl implements IAppUserService {
         }
         AppUser appUser = appUserMapper.selectByOpenId(openId);
         if(appUser == null){
-            throw new ServiceException("用户openId不存在" + ResultCode.INVALID_PARA.getCode()); //
+            throw new ServiceException("用户openId不存在" ,ResultCode.INVALID_REGION.getCode()); //
         }
         AppUserDTO appUserDTO = new AppUserDTO();
         BeanUtils.copyProperties(appUser,appUserDTO);
@@ -101,7 +101,7 @@ public class AppUserServiceImpl implements IAppUserService {
     public void edit(UserEditReqDTO userEditReqDTO) {
         AppUser appUser = appUserMapper.selectById(userEditReqDTO.getUserId());
         if(appUser == null){
-            throw new ServiceException("用户不存在" + ResultCode.INVALID_PARA.getCode());
+            throw new ServiceException("用户不存在" ,ResultCode.INVALID_REGION.getCode());
         }
         appUser.setNickName(userEditReqDTO.getNickName());
         appUser.setAvatar(userEditReqDTO.getAvtar());
@@ -220,7 +220,7 @@ public class AppUserServiceImpl implements IAppUserService {
         }
         // 2 判断手机号格式
         if(!VerifyUtil.checkPhone(phoneNumber)){
-            throw new ServiceException("手机号格式错误" + ResultCode.INVALID_PARA.getCode());
+            throw new ServiceException("手机号格式错误" ,ResultCode.INVALID_REGION.getCode());
         }
         // 3 手机号转密文, 进 mysql 查询对象
         AppUser appUser = appUserMapper.selectByPhoneNumber(AESUtil.encryptHex(phoneNumber));
@@ -250,7 +250,7 @@ public class AppUserServiceImpl implements IAppUserService {
         }
         // 2 检查手机号格式是否正确
         if(!VerifyUtil.checkPhone(phoneNumber)){
-            throw new ServiceException("手机格式错误" + ResultCode.INVALID_PARA.getCode());
+            throw new ServiceException("手机格式错误",ResultCode.INVALID_REGION.getCode());
         }
 
 

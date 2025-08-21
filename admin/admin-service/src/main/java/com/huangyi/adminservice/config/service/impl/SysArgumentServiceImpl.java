@@ -10,6 +10,7 @@ import com.huangyi.adminapi.config.domain.vo.ArgumentVO;
 import com.huangyi.adminservice.config.domain.entity.SysArgument;
 import com.huangyi.adminservice.config.mapper.SysArgumentMapper;
 import com.huangyi.adminservice.config.service.ISysArgumentService;
+import com.huangyi.commondomain.domain.ResultCode;
 import com.huangyi.commondomain.domain.vo.BasePageVO;
 import com.huangyi.commondomain.exception.ServiceException;
 import jakarta.annotation.Resource;
@@ -38,7 +39,7 @@ public class SysArgumentServiceImpl implements ISysArgumentService {
         );
         // 2 判断查到的结果，存在抛异常 不存在直接新增
         if (sysArgument != null) {
-            throw new ServiceException("参数已存在");
+            throw new ServiceException("参数已存在", ResultCode.INVALID_REGION.getCode());
         }
         sysArgument = new SysArgument();
         sysArgument.setName(argumentAddReqDTO.getName());
@@ -93,14 +94,14 @@ public class SysArgumentServiceImpl implements ISysArgumentService {
         );
         // 2 根据1的查询结果判空处理
         if (sysArgument == null) {
-            throw new ServiceException("参数不存在");
+            throw new ServiceException("参数不存在",ResultCode.INVALID_REGION.getCode());
         }
         // 3 做唯一性参数名称(name)校验, configKEy 不同 name 是否有相同的
         if (sysArgumentMapper.selectOne(new LambdaQueryWrapper<SysArgument>()
                 .eq(SysArgument::getName, argumentEditReqDTO.getName())
                 .ne(SysArgument::getConfigKey, argumentEditReqDTO.getConfigKey())
         ) != null) {
-            throw new ServiceException("参数名称存在冲突");
+            throw new ServiceException("参数名称存在冲突",ResultCode.INVALID_REGION.getCode());
         }
 
         // 4 根据3的结果判空处理
