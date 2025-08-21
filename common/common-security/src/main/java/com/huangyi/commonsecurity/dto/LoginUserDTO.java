@@ -25,7 +25,7 @@ public class LoginUserDTO {
     private String userFrom;
 
     /**
-     * 用户名
+     * 用户昵称
      */
     private String userName;
 

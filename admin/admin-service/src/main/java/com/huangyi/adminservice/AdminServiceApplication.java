@@ -8,7 +8,7 @@ import org.springframework.boot.autoconfigure.amqp.RabbitAutoConfiguration;
 import org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration;
 
 @Slf4j
-@SpringBootApplication(exclude = RabbitAutoConfiguration.class)
+@SpringBootApplication
 @MapperScan("com.huangyi.**.mapper")
 public class AdminServiceApplication {
     public static void main(String[] args) {

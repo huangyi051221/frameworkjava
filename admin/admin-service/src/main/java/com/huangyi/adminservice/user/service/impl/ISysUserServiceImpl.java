@@ -160,6 +160,7 @@ public class ISysUserServiceImpl implements ISysUserService {
             sysUserDTO.setNickName(sys.getNickName());
             sysUserDTO.setPassword(DigestUtil.sha256Hex(sys.getPassword()));
             sysUserDTO.setPhoneNumber(AESUtil.encryptHex(sys.getPhoneNumber()));
+            sysUserDTO.setUserId(sys.getId());
             sysUserDTO.setStatus(sys.getStatus());
             sysUserDTO.setRemark(sys.getRemark());
             // 添加到队列

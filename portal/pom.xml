@@ -10,6 +10,11 @@
     </parent>
 
     <artifactId>portal</artifactId>
+    <packaging>pom</packaging>
+    <modules>
+        <module>portal-api</module>
+        <module>portal-service</module>
+    </modules>
 
     <properties>
         <maven.compiler.source>17</maven.compiler.source>
