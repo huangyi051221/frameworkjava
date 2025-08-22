@@ -8,6 +8,9 @@ import org.springframework.data.repository.query.Param;
 
 import java.util.List;
 
+/**
+ * sys_region表的mapper
+ */
 @Mapper
 public interface RegionMapper extends BaseMapper<SysRegion> {
     /**

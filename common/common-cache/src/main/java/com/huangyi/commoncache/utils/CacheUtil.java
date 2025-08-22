@@ -8,6 +8,9 @@ import lombok.extern.slf4j.Slf4j;
 
 import java.util.concurrent.TimeUnit;
 
+/**
+ * 本地缓存配置
+ */
 @Slf4j
 public class CacheUtil {
 

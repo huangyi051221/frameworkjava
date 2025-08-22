@@ -28,10 +28,15 @@ import org.springframework.stereotype.Service;
 import java.util.ArrayList;
 import java.util.List;
 
-
+/**
+ * B端用户登录服务实现类
+ */
 @Service
 public class ISysUserServiceImpl implements ISysUserService {
 
+    /**
+     * B端用户接口服务类
+     */
     @Resource
     private ISysDictionaryService sysDictionaryService;
     /**

@@ -19,6 +19,9 @@ import reactor.core.publisher.Mono;
 
 import java.nio.charset.StandardCharsets;
 
+/**
+ * 网关统一异常处理器
+ */
 @Order(-1)
 @Configuration
 @Slf4j

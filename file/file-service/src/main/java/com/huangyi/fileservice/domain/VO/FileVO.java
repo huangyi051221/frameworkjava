@@ -3,7 +3,9 @@ package com.huangyi.fileservice.domain.VO;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
-
+/**
+ * 文件视图对象
+ */
 @Getter
 @Setter
 @ToString

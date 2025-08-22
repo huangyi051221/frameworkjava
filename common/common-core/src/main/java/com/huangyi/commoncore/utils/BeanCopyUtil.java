@@ -6,7 +6,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
 
-
+/**
+ * Bean属性拷贝工具类
+ */
 public class BeanCopyUtil extends BeanUtils {
 
 

@@ -32,6 +32,9 @@ import java.util.Map;
 @RestController
 @Slf4j
 public class MapController implements MapFeignClient {
+    /**
+     * 地图服务类
+     */
     @Autowired
     private IMapService mapService;
 

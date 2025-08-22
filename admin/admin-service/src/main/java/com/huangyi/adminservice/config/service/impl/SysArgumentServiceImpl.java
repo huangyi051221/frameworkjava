@@ -26,9 +26,17 @@ import java.util.List;
 @Service
 public class SysArgumentServiceImpl implements ISysArgumentService {
 
+    /**
+     * 参数接口服务类
+     */
     @Resource
     private SysArgumentMapper sysArgumentMapper;
 
+    /**
+     * 新增参数
+     * @param argumentAddReqDTO 添加参数DTO
+     * @return 参数ID
+     */
     @Override
     public Long add(ArgumentAddReqDTO argumentAddReqDTO) {
         // 1 查询数据库已有数据, 业务主键 和 名字不能重复
@@ -55,6 +63,11 @@ public class SysArgumentServiceImpl implements ISysArgumentService {
 
 
 
+    /**
+     * 查询参数列表
+     * @param argumentListReqDTO 查询参数DTO
+     * @return BasePageVO
+     */
     @Override
     public BasePageVO<ArgumentVO> list(ArgumentListReqDTO argumentListReqDTO) {
         // 1 先创建返回结果对象接受查询到的结果
@@ -86,6 +99,11 @@ public class SysArgumentServiceImpl implements ISysArgumentService {
         return result;
     }
 
+    /**
+     * 编辑参数
+     * @param argumentEditReqDTO 编辑参数DTO
+     * @return Long
+     */
     @Override
     public Long edit(ArgumentEditReqDTO argumentEditReqDTO) {
         // 1 判断参数是否存在

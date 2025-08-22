@@ -6,6 +6,9 @@ import org.springframework.util.AntPathMatcher;
 
 import java.util.List;
 
+/**
+ * 字符串工具类
+ */
 public class StringUtil {
 
 
@@ -42,8 +45,9 @@ public class StringUtil {
             return false;
         }
         for (String pattern : patternList) {
-            if(isMatch(pattern, str))
-            return true;
+            if(isMatch(pattern, str)){
+                return true;
+            }
         }
         return false;
     }

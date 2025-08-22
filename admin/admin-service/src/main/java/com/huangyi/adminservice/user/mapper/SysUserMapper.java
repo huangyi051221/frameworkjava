@@ -12,8 +12,17 @@ import java.util.List;
  */
 @Mapper
 public interface SysUserMapper extends BaseMapper<SysUser> {
-
+    /**
+     * 根据手机号查询用户
+     * @param phoneNumber 用户手机号
+     * @return 用户信息
+     */
     SysUser selectByPhoneNumber(@Param("phoneNumber") String phoneNumber);
 
+    /**
+     * 获取用户列表
+     * @param sysUser 查询条件
+     * @return 用户列表
+     */
     List<SysUser> selectList(SysUser sysUser);
 }

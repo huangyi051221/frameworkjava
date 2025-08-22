@@ -5,6 +5,9 @@ import com.huangyi.adminservice.map.domain.dto.LocationDTO;
 import com.huangyi.adminservice.map.domain.dto.PoiListDTO;
 import com.huangyi.adminservice.map.domain.dto.SuggestSearchDTO;
 
+/**
+ * 地图服务提供者
+ */
 public interface IMapProvider {
     /**
      * 根据关键词搜索地点

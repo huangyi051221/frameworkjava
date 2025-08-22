@@ -1,29 +1,68 @@
+
 spring:
   application:
     name: gateway
-  profiles:
-    active: ${RUN_ENV}
   main:
     web-application-type: reactive
+  profiles:
+    # 默认使用 dev，如果外部传了 RUN_ENV 就用外部值
+#    active: ${RUN_ENV:test}
+    active: test
   cloud:
     nacos:
+
       discovery:
         username: nacos
         password: bite@123
-        namespace: frameworkjava-${RUN_ENV}
-        server-addr: ${NACOS_ADDR}
+        # Nacos 服务发现地址，和上面保持一致
+        server-addr: ${NACOS_ADDR:http://192.168.56.107:8848}
+        namespace: frameworkjava-test
+        group: ${NACOS_GROUP:DEFAULT_GROUP}
+#        namespace: frameworkjava-${RUN_ENV}
+
       config:
         username: nacos
         password: bite@123
-        namespace: frameworkjava-${RUN_ENV}
-        server-addr: ${NACOS_ADDR}
+        # Nacos 配置中心地址，默认本地 192.168.56.107
+        server-addr: ${NACOS_ADDR:http://192.168.56.107:8848}
+        namespace: frameworkjava-test
+        group: ${NACOS_GROUP:DEFAULT_GROUP}
+#        namespace: frameworkjava-${RUN_ENV}
         file-extension: yaml
+        refresh-enabled: true
         shared-configs:
           - data-id: share-redis-${spring.profiles.active}.${spring.cloud.nacos.config.file-extension}
             refresh: true
           - data-id: share-common-${spring.profiles.active}.${spring.cloud.nacos.config.file-extension}
             refresh: true
-# 这⼀配置⽤于定义应⽤在控制台输出⽇志时所遵循的格式规则
 logging:
   pattern:
     console: '[%thread] %-5level %logger{36} - %msg%n'
+#spring:
+#  application:
+#    name: gateway
+#  profiles:
+#    active: ${RUN_ENV}
+#  main:
+#    web-application-type: reactive
+#  cloud:
+#    nacos:
+#      discovery:
+#        username: nacos
+#        password: bite@123
+#        namespace: frameworkjava-${RUN_ENV}
+#        server-addr: ${NACOS_ADDR}
+#      config:
+#        username: nacos
+#        password: bite@123
+#        namespace: frameworkjava-${RUN_ENV}
+#        server-addr: ${NACOS_ADDR}
+#        file-extension: yaml
+#        shared-configs:
+#          - data-id: share-redis-${spring.profiles.active}.${spring.cloud.nacos.config.file-extension}
+#            refresh: true
+#          - data-id: share-common-${spring.profiles.active}.${spring.cloud.nacos.config.file-extension}
+#            refresh: true
+# 这⼀配置⽤于定义应⽤在控制台输出⽇志时所遵循的格式规则
+server:
+  port: 18080

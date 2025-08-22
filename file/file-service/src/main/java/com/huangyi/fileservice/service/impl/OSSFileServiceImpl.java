@@ -29,7 +29,9 @@ import java.io.InputStream;
 import java.time.Instant;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
-
+/**
+ * 阿里云 OSS 文件服务实现类
+ */
 @Slf4j
 @Service
 @ConditionalOnProperty(value = "storage.type", havingValue = "oss")
@@ -39,7 +41,15 @@ public class OSSFileServiceImpl implements IFileService {
     private OSSClient ossClient;
     @Autowired
     private OSSProperties ossProperties;
+
     @Override
+    /**
+     * 上传文件到阿里云 OSS
+     *
+     * @param file 待上传的文件
+     * @return {@link FileDTO} 上传后的文件信息，包括文件名、路径和目录
+     * @throws ServiceException 当上传失败或 OSS 返回异常时抛出
+     */
     public FileDTO uploadFile(MultipartFile file) {
         try {
             // 获取文件输入流
@@ -85,7 +95,12 @@ public class OSSFileServiceImpl implements IFileService {
         }
     }
 
-
+    /**
+     * 获取阿里云 OSS 文件直传签名信息
+     *
+     * @return {@link SignDTO} 包含签名信息、凭证、请求时间、策略、上传地址和路径前缀
+     * @throws ServiceException 当签名生成失败时抛出
+     */
     @Override
     public SignDTO getSign() {
         try {

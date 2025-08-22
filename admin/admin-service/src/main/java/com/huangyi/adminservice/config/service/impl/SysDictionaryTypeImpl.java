@@ -30,8 +30,14 @@ import java.util.Map;
  */
 @Service
 public class SysDictionaryTypeImpl implements ISysDictionaryService {
+    /**
+     * 字典类型接口服务类
+     */
     @Autowired
     private SysDictionaryTypeMapper sysDictionaryTypeMapper;
+    /**
+     * 字典数据接口服务类
+     */
     @Autowired
     private SysDictionaryDataMapper sysDictionaryDataMapper;
 

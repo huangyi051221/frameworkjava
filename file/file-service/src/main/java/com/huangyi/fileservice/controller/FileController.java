@@ -13,7 +13,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
-
+/**
+ * 文件管理控制器
+ */
 @Slf4j
 @RestController
 public class FileController {
@@ -34,6 +36,11 @@ public class FileController {
         BeanCopyUtil.copyProperties(fileDTO, fileVO);
         return R.ok(fileVO);
     }
+
+    /**
+     * 获取签名
+     * @return 签名
+     */
     @PostMapping("/getSign")
     public R<SignVO> getSign() {
         SignDTO signDTO = fileService.getSign();

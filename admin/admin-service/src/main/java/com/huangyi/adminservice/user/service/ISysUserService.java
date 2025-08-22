@@ -8,6 +8,10 @@ import com.huangyi.commonsecurity.dto.TokenDTO;
 
 import java.util.List;
 
+
+/**
+ * B端用户服务接口
+ */
 public interface ISysUserService {
 
     /**

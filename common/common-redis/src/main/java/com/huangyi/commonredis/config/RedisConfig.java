@@ -23,10 +23,18 @@ import org.springframework.data.redis.serializer.StringRedisSerializer;
 import java.text.SimpleDateFormat;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-
+/**
+ * redis配置
+ */
 @AutoConfigureBefore(RedisAutoConfiguration.class)
 @Configuration
 public class RedisConfig {
+
+    /**
+     * redis序列化
+     * @param redisConnectionFactory redis连接工厂
+     * @return redis操作模板
+     */
     @Bean
     public RedisTemplate<String, Object> redisTemplate(RedisConnectionFactory redisConnectionFactory) {
         RedisTemplate<String, Object> redisTemplate = new RedisTemplate<>();
@@ -44,6 +52,10 @@ public class RedisConfig {
         return redisTemplate;
     }
 
+    /**
+     * 创建序列化器
+     * @return redis序列化器
+     */
     private GenericJackson2JsonRedisSerializer createJacksonSerializer() {
         ObjectMapper OBJECT_MAPPER = JsonMapper.builder().configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
                 .configure(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS, false)

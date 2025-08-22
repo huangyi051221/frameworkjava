@@ -47,6 +47,18 @@
         <jaxb.api.version>2.3.1</jaxb.api.version>
         <hutool.version>5.8.25</hutool.version>
         <aliyun.sms.version>3.1.1</aliyun.sms.version>
+
+
+        <!--运行环境-->
+        <runenv>test</runenv>
+        <java.opts.default>-Xmx256m</java.opts.default>
+
+        <!--系统配置中心-->
+        <nacos.addr>http://192.168.56.107:8848</nacos.addr>
+
+        <!--docker部署配置-->
+        <dockerhost.addr>tcp://192.168.56.107:2376</dockerhost.addr>
+
     </properties>
 
     <dependencyManagement>
@@ -160,7 +172,14 @@
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-install-plugin</artifactId>
                     <configuration>
-                        <skip>true</skip>
+                        <skip>false</skip>
+                    </configuration>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <configuration>
+                        <skipTests>false</skipTests>
                     </configuration>
                 </plugin>
             </plugins>

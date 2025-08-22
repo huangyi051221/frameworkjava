@@ -1,24 +1,57 @@
+#server:
+#  port: 18082
+#
+#spring:
+#  application:
+#    name: file
+#  profiles:
+#    active: ${RUN_ENV}
+#  cloud:
+#    nacos:
+#      discovery:
+#        username: nacos
+#        password: bite@123
+#        namespace: frameworkjava-${RUN_ENV}
+#        server-addr: ${NACOS_ADDR}
+#      config:
+#        username: nacos
+#        password: bite@123
+#        namespace: frameworkjava-${RUN_ENV}
+#        server-addr: ${NACOS_ADDR}
+#        file-extension: yaml
 server:
   port: 18082
-
 spring:
   application:
     name: file
+
   profiles:
-    active: ${RUN_ENV}
+    # 默认使用 dev，如果外部传了 RUN_ENV 就用外部值
+#    active: ${RUN_ENV:test}
+
+    active: test
   cloud:
     nacos:
+
       discovery:
         username: nacos
         password: bite@123
-        namespace: frameworkjava-${RUN_ENV}
-        server-addr: ${NACOS_ADDR}
+        # Nacos 服务发现地址，和上面保持一致
+        server-addr: ${NACOS_ADDR:http://192.168.56.107:8848}
+        namespace: frameworkjava-test
+        group: ${NACOS_GROUP:DEFAULT_GROUP}
+      #        namespace: frameworkjava-${RUN_ENV}
+
       config:
         username: nacos
         password: bite@123
-        namespace: frameworkjava-${RUN_ENV}
-        server-addr: ${NACOS_ADDR}
+        # Nacos 配置中心地址，默认本地 192.168.56.107
+        server-addr: ${NACOS_ADDR:http://192.168.56.107:8848}
+        namespace: frameworkjava-test
+        group: ${NACOS_GROUP:DEFAULT_GROUP}
+        #        namespace: frameworkjava-${RUN_ENV}
         file-extension: yaml
+        refresh-enabled: true
         # 共享配置
         shared-configs:
           - data-id: share-common-${spring.profiles.active}.${spring.cloud.nacos.config.file-extension}

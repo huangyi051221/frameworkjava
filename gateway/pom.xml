@@ -76,7 +76,37 @@
                     </execution>
                 </executions>
             </plugin>
+
+            <plugin>
+                <groupId>io.fabric8</groupId>
+                <artifactId>docker-maven-plugin</artifactId>
+                <version>0.45.0</version>
+
+                <configuration>
+                    <!--指定远程服务器的Docker服务访问地址-->
+                    <dockerHost>${dockerhost.addr}</dockerHost>
+                    <certPath>${project.basedir}/../deploy/test/app/config/cert</certPath>
+                    <images>
+                        <image>
+                            <build>
+                                <!--指定Dockerfile的路径-->
+                                <dockerFileDir>${project.basedir}</dockerFileDir>
+                            </build>
+                            <run>
+                                <ports>
+                                    <port>18080:18080</port>
+                                </ports>
+                                <env>
+                                    <NACOS_ADDR>${nacos.addr}</NACOS_ADDR>
+                                    <RUN_ENV>${runenv}</RUN_ENV>
+                                    <JAVA_OPTS>${java.opts.default}</JAVA_OPTS>
+                                </env>
+                            </run>
+                        </image>
+                    </images>
+                </configuration>
+
+            </plugin>
         </plugins>
     </build>
-
 </project>

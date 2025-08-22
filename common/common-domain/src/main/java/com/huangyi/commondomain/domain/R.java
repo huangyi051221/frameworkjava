@@ -3,6 +3,11 @@ package com.huangyi.commondomain.domain;
 import lombok.Getter;
 import lombok.Setter;
 
+/**
+ * 响应报文封装
+ *
+ * @param <T> 响应数据
+ */
 @Getter
 @Setter
 public class R<T> {

@@ -37,9 +37,14 @@ import java.util.Random;
 @RefreshScope
 public class AppUserServiceImpl implements IAppUserService {
 
+    /**
+     * 默认头像
+     */
     @Value("${appuser.info.defaultAvatar}")
     private String defaultAvatar;
-
+    /**
+     * C端用户接口服务类
+     */
     @Autowired
     private AppUserMapper appUserMapper;
 

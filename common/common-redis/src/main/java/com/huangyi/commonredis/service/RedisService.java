@@ -13,7 +13,9 @@ import org.springframework.stereotype.Component;
 
 import java.util.*;
 import java.util.concurrent.TimeUnit;
-
+/**
+ * Redis工具类
+ */
 @Component
 public class RedisService {
 

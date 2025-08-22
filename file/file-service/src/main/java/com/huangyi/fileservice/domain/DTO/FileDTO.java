@@ -4,7 +4,9 @@ package com.huangyi.fileservice.domain.DTO;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
-
+/**
+ * 文件数据传输对象
+ */
 @Getter
 @Setter
 @ToString
