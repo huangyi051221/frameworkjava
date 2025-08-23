@@ -94,7 +94,7 @@
                     <certPath>${project.basedir}/../../deploy/test/app/config/cert</certPath>
                     <images>
                         <image>
-
+                            <name>${project.build.finalName}:${project.version}</name>
                             <build>
                                 <!--指定Dockerfile的路径-->
                                 <dockerFileDir>${project.basedir}</dockerFileDir>
@@ -110,6 +110,18 @@
                     </images>
                 </configuration>
 
+                <executions>
+                    <execution>
+                        <id>build</id>
+                        <phase>deploy</phase>
+                        <goals>
+                            <goal>stop</goal>
+                            <goal>build</goal>
+                            <goal>start</goal>
+                            <!-- <goal>push</goal>-->
+                        </goals>
+                    </execution>
+                </executions>
             </plugin>
         </plugins>
     </build>
