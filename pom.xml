@@ -54,10 +54,10 @@
         <java.opts.default>-Xmx256m</java.opts.default>
 
         <!--系统配置中心-->
-        <nacos.addr>http://192.168.56.107:8848</nacos.addr>
+        <nacos.addr>http://211.159.171.141:8848</nacos.addr>
 
         <!--docker部署配置-->
-        <dockerhost.addr>tcp://192.168.56.107:2376</dockerhost.addr>
+        <dockerhost.addr>tcp://211.159.171.141:2376</dockerhost.addr>
 
     </properties>
 

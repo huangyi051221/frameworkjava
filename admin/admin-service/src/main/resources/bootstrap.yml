@@ -35,7 +35,7 @@ spring:
         username: nacos
         password: bite@123
         # Nacos 服务发现地址，和上面保持一致
-        server-addr: ${NACOS_ADDR:http://192.168.56.107:8848}
+        server-addr: ${NACOS_ADDR:http://211.159.171.141:8848}
         namespace: frameworkjava-test
         group: ${NACOS_GROUP:DEFAULT_GROUP}
       #        namespace: frameworkjava-${RUN_ENV}
@@ -44,7 +44,7 @@ spring:
         username: nacos
         password: bite@123
         # Nacos 配置中心地址，默认本地 192.168.56.107
-        server-addr: ${NACOS_ADDR:http://192.168.56.107:8848}
+        server-addr: ${NACOS_ADDR:http://211.159.171.141:8848}
         namespace: frameworkjava-test
         group: ${NACOS_GROUP:DEFAULT_GROUP}
         #        namespace: frameworkjava-${RUN_ENV}
