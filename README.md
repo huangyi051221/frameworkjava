@@ -259,3 +259,13 @@ Javaframework
 
 ## 16. API文档
 https://ld5gtew2pu.apifox.cn 密码可以找我咨询
+
+---
+
+## 17. 快速开始
+git clone https://gitee.com/Miraitowa_20051221/framework.git
+cd framework
+mvn clean install
+cd gateway
+mvn spring-boot:run
+
