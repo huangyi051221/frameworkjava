@@ -263,9 +263,13 @@ https://ld5gtew2pu.apifox.cn 密码可以找我咨询
 ---
 
 ## 17. 快速开始
-git clone https://gitee.com/Miraitowa_20051221/framework.git
-cd framework
-mvn clean install
-cd gateway
-mvn spring-boot:run
+1.git clone https://gitee.com/Miraitowa_20051221/framework.git
+
+2.cd framework
+
+3.mvn clean install
+
+4.cd gateway
+
+5.mvn spring-boot:run
 
